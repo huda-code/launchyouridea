@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programs — LaunchYourIdea.org</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Glacial Indifference'; src: url('https://db.onlinewebfonts.com/t/0c0a4983d5ce98dc86ee1bc2dfee8823.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Glacial Indifference'; src: url('https://db.onlinewebfonts.com/t/4bc8fe8e87a18e059e5ab13abd31e68b.woff2') format('woff2'); font-weight: 700; }
+
+:root {
+  --teal: #00B8A0; --teal-mid: #00CDB0; --teal-light: #E6FAF7;
+  --yellow: #FFB800; --yellow-light: #FFF8E0;
+  --ink: #0F0E0C; --ink-soft: #2A2824; --ink-mid: #5A5752; --ink-faint: #9A9895;
+  --cream: #FAFAF7; --white: #FFFFFF; --rule: #E8E6E1;
+  --max-w: 1100px; --r-sm: 8px; --r-md: 16px; --r-lg: 24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; line-height: 1.65; color: var(--ink); background: var(--cream); overflow-x: hidden; }
+h1, h2, h3, h4, h5, button { font-family: 'Glacial Indifference', sans-serif; }
+img, svg { display: block; } a { text-decoration: none; } ul { list-style: none; }
+
+
+
+nav { position: fixed; inset: 0 0 auto 0; z-index: 500; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; background: rgba(250,250,247,0.93); backdrop-filter: blur(18px); border-bottom: 1px solid var(--rule); }
+.nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'Glacial Indifference', sans-serif; font-weight: 700; font-size: 1rem; color: var(--ink); letter-spacing: 0.01em; }
+.nav-logo img {
+ height: 30px;
+  width: auto;
+  object-fit: contain;
+  transform: scale(1.3);  
+  transform-origin: left center;
+}
+.nav-links { display: flex; align-items: center; gap: 40px; }
+.nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--ink-mid); transition: color 0.2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.active { color: var(--teal); font-weight: 600; }
+.nav-cta { background: var(--teal) !important; color: var(--white) !important; padding: 10px 24px; border-radius: 100px; font-weight: 700 !important; font-family: 'Glacial Indifference', sans-serif; font-size: 0.82rem !important; letter-spacing: 0.03em; transition: background 0.2s, transform 0.2s !important; }
+.nav-cta:hover { background: var(--teal-mid) !important; transform: translateY(-1px); }
+
+.section { padding: 120px 60px; }
+.wrap { max-width: var(--max-w); margin: 0 auto; }
+.label { display: inline-flex; align-items: center; gap: 10px; font-family: 'Glacial Indifference', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teal); margin-bottom: 18px; }
+.label::before { content: ''; width: 24px; height: 2px; background: var(--teal); flex-shrink: 0; }
+.label.center { justify-content: center; } .label.center::before { display: none; }
+.h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 20px; }
+.body-lead { font-size: 1.02rem; color: var(--ink-mid); line-height: 1.75; }
+
+/* PAGE HERO */
+.page-hero { padding: 152px 60px 80px; background: var(--white); border-bottom: 1px solid var(--rule); position: relative; overflow: hidden; }
+.page-hero-glow { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(0,184,160,0.07) 0%, transparent 70%); top: -100px; right: -100px; pointer-events: none; }
+.page-hero-inner { max-width: var(--max-w); margin: 0 auto; }
+.page-hero h1 { font-size: clamp(2.6rem, 5.5vw, 5.2rem); font-weight: 700; letter-spacing: -0.04em; line-height: 0.96; margin-bottom: 28px; animation: rise 0.7s ease both; max-width: 720px; }
+.page-hero h1 span { color: var(--teal); }
+.page-hero-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-top: 40px; animation: rise 0.7s 0.1s ease both; }
+.page-hero-body { font-size: 1.06rem; color: var(--ink-mid); line-height: 1.78; }
+.cohort-info { background: var(--teal-light); border: 1px solid rgba(0,184,160,0.2); border-radius: var(--r-md); padding: 28px 32px; }
+.cohort-info p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.65; }
+.cohort-num { font-family: 'Glacial Indifference', sans-serif; font-size: 2.4rem; font-weight: 700; letter-spacing: -0.05em; color: var(--teal); line-height: 1; margin-bottom: 6px; }
+.cohort-label { font-size: 0.78rem; color: var(--ink-mid); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; margin-bottom: 14px; }
+
+/* PROGRAMS */
+.programs-section { background: var(--cream); }
+.prog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+.prog { border-radius: var(--r-lg); padding: 52px 46px 48px; position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+.prog:hover { transform: translateY(-5px); box-shadow: 0 28px 72px rgba(0,0,0,0.08); }
+.prog.light { background: var(--white); border: 1.5px solid var(--rule); }
+.prog.dark { background: var(--ink); border: 1.5px solid var(--ink); }
+.prog-arc { position: absolute; width: 280px; height: 280px; border-radius: 50%; right: -70px; top: -70px; pointer-events: none; }
+.light .prog-arc { background: radial-gradient(circle, rgba(0,184,160,0.06), transparent 70%); }
+.dark .prog-arc { background: radial-gradient(circle, rgba(0,184,160,0.11), transparent 70%); }
+.prog-badge { display: inline-block; font-family: 'Glacial Indifference', sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 5px 13px; border-radius: 100px; margin-bottom: 28px; }
+.light .prog-badge { background: var(--teal-light); color: var(--teal); }
+.dark .prog-badge { background: rgba(0,184,160,0.14); color: var(--teal); }
+.prog-watermark { font-family: 'Glacial Indifference', sans-serif; font-size: 5rem; font-weight: 700; letter-spacing: -0.08em; line-height: 1; opacity: 0.06; position: absolute; right: 36px; bottom: 32px; pointer-events: none; color: var(--teal); }
+.prog h3 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 14px; }
+.light .prog h3 { color: var(--ink); } .dark .prog h3 { color: var(--white); }
+.prog-body { font-size: 0.94rem; line-height: 1.78; margin-bottom: 32px; }
+.light .prog-body { color: var(--ink-mid); } .dark .prog-body { color: rgba(255,255,255,0.6); }
+.prog-items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px; }
+.prog-items li { display: flex; align-items: center; gap: 11px; font-size: 0.86rem; }
+.light .prog-items li { color: var(--ink-soft); } .dark .prog-items li { color: rgba(255,255,255,0.78); }
+.prog-items li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; background: var(--teal); }
+.prog-btn { display: inline-flex; align-items: center; gap: 9px; font-family: 'Glacial Indifference', sans-serif; font-weight: 700; font-size: 0.83rem; letter-spacing: 0.04em; padding: 13px 28px; border-radius: 100px; border: none; cursor: pointer; transition: background 0.2s, transform 0.2s; text-decoration: none; }
+.light .prog-btn { background: var(--teal); color: var(--white); }
+.light .prog-btn:hover { background: var(--ink); transform: translateY(-1px); }
+.dark .prog-btn { background: var(--teal); color: var(--ink); }
+.dark .prog-btn:hover { background: var(--white); transform: translateY(-1px); }
+
+/* COMPARE */
+.compare-section { background: var(--white); }
+.compare-table { width: 100%; border-collapse: collapse; margin-top: 52px; }
+.compare-table th { font-family: 'Glacial Indifference', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); padding: 0 24px 20px; text-align: left; border-bottom: 2px solid var(--rule); }
+.compare-table th:first-child { width: 40%; }
+.compare-table td { padding: 18px 24px; font-size: 0.9rem; color: var(--ink-mid); border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.6; }
+.compare-table td:first-child { font-family: 'Glacial Indifference', sans-serif; font-weight: 700; font-size: 0.88rem; color: var(--ink); }
+.compare-table tr:hover td { background: var(--cream); }
+.check { color: var(--teal); font-size: 1rem; }
+
+/* MODALS */
+.overlay { position: fixed; inset: 0; background: rgba(15,14,12,0.72); backdrop-filter: blur(10px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+.overlay.open { opacity: 1; pointer-events: all; }
+.modal { background: var(--white); border-radius: var(--r-lg); width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; padding: 52px 46px; position: relative; transform: translateY(14px) scale(0.98); transition: transform 0.25s; }
+.overlay.open .modal { transform: translateY(0) scale(1); }
+.modal-close { position: absolute; top: 20px; right: 22px; width: 34px; height: 34px; border-radius: 50%; background: var(--cream); border: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1rem; color: var(--ink-mid); transition: background 0.2s, color 0.2s; line-height: 1; font-family: sans-serif; }
+.modal-close:hover { background: var(--ink); color: var(--white); }
+.modal-badge { display: inline-block; font-family: 'Glacial Indifference', sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 5px 13px; border-radius: 100px; margin-bottom: 18px; background: var(--teal-light); color: var(--teal); }
+.modal h2 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 6px; }
+.modal-sub { font-size: 0.9rem; color: var(--ink-mid); margin-bottom: 32px; line-height: 1.65; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-family: 'Glacial Indifference', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mid); margin-bottom: 7px; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; background: var(--cream); border: 1.5px solid var(--rule); border-radius: var(--r-sm); padding: 12px 15px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem; color: var(--ink); outline: none; transition: border-color 0.2s, background 0.2s; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--teal); background: var(--white); }
+.form-group textarea { resize: vertical; min-height: 92px; }
+.form-group select option { background: var(--white); }
+.form-submit { width: 100%; background: var(--teal); color: var(--white); border: none; padding: 15px; border-radius: 100px; font-family: 'Glacial Indifference', sans-serif; font-weight: 700; font-size: 0.92rem; letter-spacing: 0.04em; cursor: pointer; transition: background 0.2s, transform 0.2s; margin-top: 10px; }
+.form-submit:hover { background: var(--ink); transform: translateY(-1px); }
+.success { text-align: center; padding: 36px 0 16px; display: none; }
+.success-icon { font-size: 2.8rem; margin-bottom: 14px; }
+.success h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
+.success p { font-size: 0.88rem; color: var(--ink-mid); line-height: 1.65; }
+
+footer { background: var(--white); border-top: 1px solid var(--rule); padding: 72px 60px 48px; }
+.footer-grid { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: 1.8fr 1fr 1fr; gap: 60px; padding-bottom: 52px; border-bottom: 1px solid var(--rule); }
+.footer-about p { font-size: 0.875rem; color: var(--ink-mid); line-height: 1.75; max-width: 260px; margin-top: 14px; }
+.footer-col h5 { font-family: 'Glacial Indifference', sans-serif; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 20px; }
+.footer-col ul { display: flex; flex-direction: column; gap: 12px; }
+.footer-col a { font-size: 0.875rem; color: var(--ink-mid); transition: color 0.2s; }
+.footer-col a:hover { color: var(--teal); }
+.footer-bottom { max-width: var(--max-w); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding-top: 32px; }
+.footer-bottom p { font-size: 0.76rem; color: var(--ink-faint); }
+.footer-bottom a { color: var(--teal); }
+
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(0,184,160,0.45); } 50% { box-shadow: 0 0 0 5px rgba(0,184,160,0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 960px) {
+  nav { padding: 0 24px; }
+  .nav-links li:not(:last-child) { display: none; }
+  .page-hero { padding: 110px 24px 64px; }
+  .page-hero-sub { grid-template-columns: 1fr; gap: 32px; }
+  .section { padding: 80px 24px; }
+  .prog-grid { grid-template-columns: 1fr; }
+  .compare-table th:nth-child(2), .compare-table td:nth-child(2) { display: none; }
+  footer { padding: 52px 24px 40px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+  .modal { padding: 40px 24px; }
+}
+</style>
+</head>
+<body>
+
+
+
+<nav>
+ <a href="index.html" class="nav-logo">
+    <img src="launch.png" alt="LaunchYourIdea Logo" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="programs.html" class="active">Programs</a></li>
+    <li><a href="process.html">Process</a></li>
+    <li><a href="companies.html">Our Companies</a></li>
+    <li><a href="#" class="nav-cta" onclick="openModal('pre'); return false;">Apply Now</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-inner">
+    <div class="label">Programs</div>
+    <h1>Two Programs. <span>One Goal.</span></h1>
+    <div class="page-hero-sub">
+      <p class="page-hero-body">Both programs are free and open to any student. The difference is where you are starting from. Neither requires experience, funding, or a finished idea.</p>
+      <div class="cohort-info">
+        <div class="cohort-num">20</div>
+        <div class="cohort-label">Companies per cohort</div>
+        <p>We keep each cohort small so every founder gets real attention and real feedback, not just a seat in a room.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section programs-section">
+  <div class="wrap">
+    <div class="prog-grid">
+      <div class="prog light">
+        <div class="prog-arc"></div>
+        <span class="prog-badge">Stage 01</span>
+        <h3>Pre-Incubation</h3>
+        <p class="prog-body">You have an idea but you are not sure what to do with it. This program helps you understand the problem you want to solve, test whether it is real, and build the basic business knowledge you need to move forward with confidence.</p>
+        <ul class="prog-items">
+          <li>Problem identification and market thinking</li>
+          <li>Idea validation workshops</li>
+          <li>Business model fundamentals</li>
+          <li>Cohort peer learning sessions</li>
+          <li>Program completion certificate</li>
+        </ul>
+        <a href="#" class="prog-btn" onclick="openModal('pre'); return false;">
+          Apply to Pre-Incubation
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <div class="prog-watermark">01</div>
+      </div>
+      <div class="prog dark">
+        <div class="prog-arc"></div>
+        <span class="prog-badge">Stage 02</span>
+        <h3>Incubation</h3>
+        <p class="prog-body">You are ready to build a company. This program puts you in front of mentors who will work through your idea with you, help you build a plan you can actually execute, and prepare you to grow a business that employs people.</p>
+        <ul class="prog-items">
+          <li>One on one founder mentorship</li>
+          <li>Company structure and legal basics</li>
+          <li>Go to market planning</li>
+          <li>Investor readiness preparation</li>
+          <li>Demo Day graduation</li>
+        </ul>
+        <a href="#" class="prog-btn" onclick="openModal('inc'); return false;">
+          Apply to Incubation
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <div class="prog-watermark">02</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section compare-section">
+  <div class="wrap">
+    <div class="label">Side by Side</div>
+    <h2 class="h2">Not sure which one to pick?</h2>
+    <p class="body-lead" style="max-width:560px;">Use this to figure out where you fit. If you are still unsure, apply to Pre-Incubation. You can always move to Incubation afterward.</p>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Pre-Incubation</th>
+          <th>Incubation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Who it is for</td>
+          <td>Students with an idea who need help figuring out where to start</td>
+          <td>Students who have a clearer idea and are ready to build a company</td>
+        </tr>
+        <tr>
+          <td>Experience required</td>
+          <td>None at all</td>
+          <td>None, though completing Pre-Incubation helps</td>
+        </tr>
+        <tr>
+          <td>Prototype required</td>
+          <td>No</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Funding required</td>
+          <td>No</td>
+          <td>No</td>
+        </tr>
+        <tr>
+          <td>Mentorship</td>
+          <td>Group sessions and workshops</td>
+          <td>One on one mentorship sessions</td>
+        </tr>
+        <tr>
+          <td>Program cost</td>
+          <td>Free</td>
+          <td>Free</td>
+        </tr>
+        <tr>
+          <td>Ends with</td>
+          <td>Completion certificate</td>
+          <td>Demo Day and company launch</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-about">
+     <a href="index.html" class="nav-logo">
+    <img src="launch.png" alt="LaunchYourIdea Logo" />
+  </a>
+      <p>A student incubator that helps people turn ideas into companies. Free. Open to everyone. Always.</p>
+    </div>
+    <div class="footer-col"><h5>Pages</h5><ul><li><a href="about.html">About</a></li><li><a href="programs.html">Programs</a></li><li><a href="process.html">Process</a></li></ul></div>
+    <!-- <div class="footer-col"><h5>Contact</h5><ul><li><a href="mailto:hello@launchyouridea.org">hello@launchyouridea.org</a></li><li><a href="#">Become a Mentor</a></li><li><a href="#">Partner With Us</a></li></ul></div> -->
+  </div>
+  <div class="footer-bottom">
+    <p>2025 <a href="index.html">LaunchYourIdea.org</a></p>
+    <p>Ideas welcome. Always.</p>
+  </div>
+</footer>
+
+<!-- PRE-INCUBATION MODAL -->
+<div class="overlay" id="overlay-pre">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('pre')">&#x2715;</button>
+    <span class="modal-badge">Stage 01 Pre-Incubation</span>
+    <h2>Apply to Pre-Incubation</h2>
+    <p class="modal-sub">Have an idea and not sure where to start? This is the right place. No experience needed.</p>
+    <div id="pre-form">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Jane"/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="jane@school.edu"/></div>
+      <div class="form-group"><label>University or School</label><input type="text" placeholder="Where do you study"/></div>
+      <div class="form-group">
+        <label>Year of Study</label>
+        <select><option value="">Select your year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Graduate Student</option><option>Other</option></select>
+      </div>
+      <div class="form-group"><label>Your Idea</label><textarea placeholder="Explain it the way you would to a friend. A couple of sentences is fine."></textarea></div>
+      <div class="form-group"><label>What Problem Does It Solve</label><textarea placeholder="What frustration or gap made you think of this?"></textarea></div>
+      <button class="form-submit" onclick="submitForm('pre')">Submit Application</button>
+    </div>
+    <div class="success" id="pre-success">
+  <h3>Application Received</h3>
+      <p>We will review your application and get back to you by email. If we want to learn more about your idea, we will reach out to set up a conversation.</p>
+    </div>
+  </div>
+</div>
+
+<!-- INCUBATION MODAL -->
+<div class="overlay" id="overlay-inc">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('inc')">&#x2715;</button>
+    <span class="modal-badge">Stage 02 Incubation</span>
+    <h2>Apply to Incubation</h2>
+    <p class="modal-sub">Ready to build a real company? Tell us about your idea and where you are today.</p>
+    <div id="inc-form">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Alex"/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Johnson"/></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="alex@school.edu"/></div>
+      <div class="form-group"><label>University or School</label><input type="text" placeholder="Where do you study"/></div>
+      <div class="form-group"><label>Startup Name</label><input type="text" placeholder="What is it called or a working title"/></div>
+      <div class="form-group">
+        <label>Industry</label>
+        <select><option value="">Select an industry</option><option>EdTech</option><option>HealthTech</option><option>FinTech</option><option>AgriTech</option><option>Software</option><option>Social Impact</option><option>Other</option></select>
+      </div>
+      <div class="form-group"><label>Describe Your Startup</label><textarea placeholder="What does it do and who does it help?"></textarea></div>
+      <div class="form-group">
+        <label>Where Are You Right Now</label>
+        <select><option value="">Select current stage</option><option>Idea only</option><option>Done some research</option><option>Have a prototype</option><option>Completed Pre-Incubation</option><option>Have early users</option></select>
+      </div>
+      <div class="form-group"><label>What Do You Want to Achieve</label><textarea placeholder="What does success look like for you after this program?"></textarea></div>
+      <button class="form-submit" onclick="submitForm('inc')">Submit Application</button>
+    </div>
+    <div class="success" id="inc-success">
+  <h3>Application Received</h3>
+      <p>We will review your application and get back to you by email. If we want to learn more about your idea, we will reach out to set up a conversation.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+
+  function openModal(t)  { document.getElementById('overlay-'+t).classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeModal(t) { document.getElementById('overlay-'+t).classList.remove('open'); document.body.style.overflow=''; }
+  function submitForm(t) { document.getElementById(t+'-form').style.display='none'; document.getElementById(t+'-success').style.display='block'; }
+  document.querySelectorAll('.overlay').forEach(o => { o.addEventListener('click', e => { if(e.target===o){ o.classList.remove('open'); document.body.style.overflow=''; } }); });
+  document.addEventListener('keydown', e => { if(e.key==='Escape') document.querySelectorAll('.overlay.open').forEach(o => { o.classList.remove('open'); document.body.style.overflow=''; }); });
+</script>
+</body>
+</html>

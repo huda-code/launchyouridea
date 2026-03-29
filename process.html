@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Process — LaunchYourIdea.org</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Glacial Indifference'; src: url('https://db.onlinewebfonts.com/t/0c0a4983d5ce98dc86ee1bc2dfee8823.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Glacial Indifference'; src: url('https://db.onlinewebfonts.com/t/4bc8fe8e87a18e059e5ab13abd31e68b.woff2') format('woff2'); font-weight: 700; }
+
+:root {
+  --teal: #00B8A0; --teal-mid: #00CDB0; --teal-light: #E6FAF7;
+  --yellow: #FFB800; --yellow-light: #FFF8E0;
+  --ink: #0F0E0C; --ink-soft: #2A2824; --ink-mid: #5A5752; --ink-faint: #9A9895;
+  --cream: #FAFAF7; --white: #FFFFFF; --rule: #E8E6E1;
+  --max-w: 1100px; --r-sm: 8px; --r-md: 16px; --r-lg: 24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; line-height: 1.65; color: var(--ink); background: var(--cream); overflow-x: hidden; }
+h1, h2, h3, h4, h5, button { font-family: 'Glacial Indifference', sans-serif; }
+img, svg { display: block; } a { text-decoration: none; } ul { list-style: none; }
+
+
+
+nav { position: fixed; inset: 0 0 auto 0; z-index: 500; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; background: rgba(250,250,247,0.93); backdrop-filter: blur(18px); border-bottom: 1px solid var(--rule); }
+.nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'Glacial Indifference', sans-serif; font-weight: 700; font-size: 1rem; color: var(--ink); letter-spacing: 0.01em; }
+.nav-logo img {
+ height: 30px;
+  width: auto;
+  object-fit: contain;
+  transform: scale(1.3);  
+  transform-origin: left center;
+}
+.nav-links { display: flex; align-items: center; gap: 40px; }
+.nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--ink-mid); transition: color 0.2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.active { color: var(--teal); font-weight: 600; }
+.nav-cta { background: var(--teal) !important; color: var(--white) !important; padding: 10px 24px; border-radius: 100px; font-weight: 700 !important; font-family: 'Glacial Indifference', sans-serif; font-size: 0.82rem !important; letter-spacing: 0.03em; transition: background 0.2s, transform 0.2s !important; }
+.nav-cta:hover { background: var(--teal-mid) !important; transform: translateY(-1px); }
+
+.section { padding: 120px 60px; }
+.wrap { max-width: var(--max-w); margin: 0 auto; }
+.label { display: inline-flex; align-items: center; gap: 10px; font-family: 'Glacial Indifference', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teal); margin-bottom: 18px; }
+.label::before { content: ''; width: 24px; height: 2px; background: var(--teal); flex-shrink: 0; }
+.h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 20px; }
+.body-lead { font-size: 1.02rem; color: var(--ink-mid); line-height: 1.75; }
+.btn-solid { display: inline-flex; align-items: center; gap: 10px; background: var(--teal); color: var(--white); padding: 15px 32px; border-radius: 100px; font-family: 'Glacial Indifference', sans-serif; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.03em; border: none; cursor: pointer; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; white-space: nowrap; }
+.btn-solid:hover { background: var(--ink); transform: translateY(-2px); box-shadow: 0 12px 36px rgba(15,14,12,0.14); }
+
+/* PAGE HERO */
+.page-hero { padding: 152px 60px 96px; background: var(--white); border-bottom: 1px solid var(--rule); position: relative; overflow: hidden; }
+.page-hero-glow { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(0,184,160,0.07) 0%, transparent 70%); top: -100px; right: -100px; pointer-events: none; }
+.page-hero-inner { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.page-hero h1 { font-size: clamp(2.6rem, 5.5vw, 5.2rem); font-weight: 700; letter-spacing: -0.04em; line-height: 0.96; margin-bottom: 28px; animation: rise 0.7s ease both; }
+.page-hero h1 span { color: var(--teal); }
+.page-hero-body { font-size: 1.06rem; color: var(--ink-mid); line-height: 1.78; animation: rise 0.7s 0.1s ease both; }
+
+/* KEY FACTS */
+.key-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; animation: rise 0.7s 0.2s ease both; }
+.fact { background: var(--cream); border: 1px solid var(--rule); border-radius: var(--r-md); padding: 24px 26px; }
+.fact-num { font-family: 'Glacial Indifference', sans-serif; font-size: 2rem; font-weight: 700; letter-spacing: -0.04em; color: var(--teal); line-height: 1; margin-bottom: 4px; }
+.fact-label { font-size: 0.8rem; color: var(--ink-faint); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; }
+
+/* STEPS */
+.steps-section { background: var(--cream); }
+.steps-list { margin-top: 64px; display: flex; flex-direction: column; gap: 3px; }
+
+.step-row { display: grid; grid-template-columns: 80px 1fr; gap: 40px; align-items: start; background: var(--white); border-radius: var(--r-md); padding: 40px 44px; position: relative; overflow: hidden; opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease, background 0.25s; }
+.step-row.visible { opacity: 1; transform: translateY(0); }
+.step-row:nth-child(2) { transition-delay: 0.08s; }
+.step-row:nth-child(3) { transition-delay: 0.16s; }
+.step-row:nth-child(4) { transition-delay: 0.24s; }
+.step-row:hover { background: var(--teal-light); }
+.step-row::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 3px; background: var(--teal); transform: scaleY(0); transform-origin: top; transition: transform 0.35s ease; }
+.step-row:hover::before { transform: scaleY(1); }
+
+.step-num { font-family: 'Glacial Indifference', sans-serif; font-size: 2.6rem; font-weight: 700; letter-spacing: -0.06em; color: var(--ink); line-height: 1; padding-top: 4px; }
+/* .step-content {} */
+.step-tag { display: inline-block; font-family: 'Glacial Indifference', sans-serif; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); background: var(--teal-light); padding: 4px 10px; border-radius: 100px; margin-bottom: 14px; }
+.step-content h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 12px; line-height: 1.2; }
+.step-content p { font-size: 0.92rem; color: var(--ink-mid); line-height: 1.72; max-width: 560px; }
+
+/* NOTE BOX */
+.note-box { margin-top: 52px; background: var(--ink); border-radius: var(--r-lg); padding: 44px 48px; display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+.note-icon { font-size: 2rem; flex-shrink: 0; }
+.note-box p { font-size: 1rem; color: rgba(255,255,255,0.75); line-height: 1.7; }
+.note-box p strong { font-family: 'Glacial Indifference', sans-serif; color: var(--white); font-weight: 700; }
+
+/* TIMELINE VISUAL */
+.timeline-section { background: var(--white); }
+.timeline { margin-top: 64px; position: relative; }
+.timeline::before { content: ''; position: absolute; top: 24px; left: 7px; bottom: 24px; width: 2px; background: var(--rule); }
+.tl-item { display: grid; grid-template-columns: 16px 1fr; gap: 28px; align-items: start; margin-bottom: 40px; }
+.tl-item:last-child { margin-bottom: 0; }
+.tl-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--teal); border: 3px solid var(--white); box-shadow: 0 0 0 2px var(--teal); flex-shrink: 0; position: relative; z-index: 1; margin-top: 14px; }
+.tl-body { padding-top: 10px; }
+.tl-body h4 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+.tl-body p { font-size: 0.88rem; color: var(--ink-mid); line-height: 1.68; }
+.tl-duration { display: inline-block; font-family: 'Glacial Indifference', sans-serif; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 8px; }
+
+/* FAQ */
+.faq-section { background: var(--cream); }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 60px; }
+.faq { background: var(--white); border: 1.5px solid var(--rule); border-radius: var(--r-md); padding: 32px; transition: border-color 0.25s; }
+.faq:hover { border-color: rgba(0,184,160,0.28); }
+.faq h4 { font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; line-height: 1.3; }
+.faq p { font-size: 0.875rem; color: var(--ink-mid); line-height: 1.7; }
+
+/* CTA STRIP */
+.cta-strip { background: var(--ink); padding: 100px 60px; position: relative; overflow: hidden; }
+.cta-strip::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(0,184,160,0.07) 0%, transparent 60%); left: -180px; top: -240px; pointer-events: none; }
+.cta-inner { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 80px; align-items: center; position: relative; z-index: 1; }
+.cta-text { font-family: 'Glacial Indifference', sans-serif; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.25; color: var(--white); }
+.cta-text em { font-style: normal; color: var(--teal); }
+.cta-btns { display: flex; flex-direction: column; gap: 12px; min-width: 200px; }
+.btn-teal { display: inline-flex; align-items: center; justify-content: center; gap: 9px; background: var(--teal); color: var(--ink); padding: 14px 28px; border-radius: 100px; font-family: 'Glacial Indifference', sans-serif; font-weight: 700; font-size: 0.83rem; letter-spacing: 0.03em; border: none; cursor: pointer; transition: background 0.2s, transform 0.2s; text-decoration: none; }
+.btn-teal:hover { background: var(--white); transform: translateY(-1px); }
+
+footer { background: var(--white); border-top: 1px solid var(--rule); padding: 72px 60px 48px; }
+.footer-grid { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: 1.8fr 1fr 1fr; gap: 60px; padding-bottom: 52px; border-bottom: 1px solid var(--rule); }
+.footer-about p { font-size: 0.875rem; color: var(--ink-mid); line-height: 1.75; max-width: 260px; margin-top: 14px; }
+.footer-col h5 { font-family: 'Glacial Indifference', sans-serif; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 20px; }
+.footer-col ul { display: flex; flex-direction: column; gap: 12px; }
+.footer-col a { font-size: 0.875rem; color: var(--ink-mid); transition: color 0.2s; }
+.footer-col a:hover { color: var(--teal); }
+.footer-bottom { max-width: var(--max-w); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding-top: 32px; }
+.footer-bottom p { font-size: 0.76rem; color: var(--ink-faint); }
+.footer-bottom a { color: var(--teal); }
+
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(0,184,160,0.45); } 50% { box-shadow: 0 0 0 5px rgba(0,184,160,0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 960px) {
+  nav { padding: 0 24px; }
+  .nav-links li:not(:last-child) { display: none; }
+  .page-hero { padding: 110px 24px 72px; }
+  .page-hero-inner { grid-template-columns: 1fr; gap: 48px; }
+  .key-facts { grid-template-columns: 1fr 1fr; }
+  .section { padding: 80px 24px; }
+  .step-row { grid-template-columns: 1fr; gap: 16px; padding: 28px 28px; }
+  .step-num { font-size: 1.8rem; }
+  .note-box { grid-template-columns: 1fr; gap: 16px; padding: 32px; }
+  .timeline::before { display: none; }
+  .faq-grid { grid-template-columns: 1fr; }
+  .cta-strip { padding: 80px 24px; }
+  .cta-inner { grid-template-columns: 1fr; gap: 36px; }
+  footer { padding: 52px 24px 40px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+
+
+<nav>
+ <a href="index.html" class="nav-logo">
+    <img src="launch.png" alt="LaunchYourIdea Logo" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="programs.html">Programs</a></li>
+    <li><a href="process.html" class="active">Process</a></li>
+    <li><a href="companies.html">Our Companies</a></li>
+    <li><a href="programs.html" class="nav-cta">Apply Now</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-inner">
+    <div>
+      <div class="label">How It Works</div>
+      <h1>Simple. Personal. <span>Honest.</span></h1>
+      <p class="page-hero-body">We do not have a complicated selection process. You apply, we read it, we reach out if we want to talk, and then we tell you whether you are in. That is it.</p>
+    </div>
+    <div class="key-facts">
+      <div class="fact"><div class="fact-num">20</div><div class="fact-label">Spots per cohort</div></div>
+      <div class="fact"><div class="fact-num">Free</div><div class="fact-label">No cost ever</div></div>
+      <div class="fact"><div class="fact-num">2</div><div class="fact-label">Programs available</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="section steps-section">
+  <div class="wrap">
+    <div class="label">The Steps</div>
+    <h2 class="h2">What happens after you apply.</h2>
+
+    <div class="steps-list">
+      <div class="step-row">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <span class="step-tag">You Apply</span>
+          <h3>Fill out the application form</h3>
+          <p>The application is short. We ask for your name, your school, and a plain-language description of your idea. You do not need a business plan, a slide deck, or anything polished. We just want to understand what you are thinking about and why it matters to you.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <span class="step-tag">We Review</span>
+          <h3>We read every application ourselves</h3>
+          <p>No automated filters. No scoring system. We read through each application and think about whether the person behind it is someone we can help right now. We look for genuine curiosity about a problem more than we look for a fully formed answer to it.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <span class="step-tag">We Reach Out</span>
+          <h3>We email you to set up a conversation</h3>
+          <p>If your application stands out, we will send you an email to arrange a time to talk. We call it a conversation rather than an interview because that is what it actually is. We want to hear you talk about your idea in your own words. We are not testing you. We are trying to understand you.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <span class="step-tag">We Decide and Email You</span>
+          <h3>You hear back by email with a clear answer</h3>
+          <p>After the conversation, we make a decision and send you an email. If you are selected, we tell you exactly what happens next and when your cohort begins. We take no more than 20 companies per cohort so that everyone gets real time and real support. If you are not selected this round, we will tell you that too, and why when we can.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box">
+<p><strong>About the conversation.</strong> It is not a formal interview. We just want to hear you talk about your idea the way you would explain it to someone you trust. There is no right answer and no script. The goal is for us to understand you and for you to understand us.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section timeline-section">
+  <div class="wrap">
+    <div class="label">What to Expect</div>
+    <h2 class="h2">A rough sense of timing.</h2>
+    <p class="body-lead" style="max-width: 520px;">Every cohort runs on its own schedule, but here is the general shape of what the process looks like from the moment you apply.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <span class="tl-duration">Day 1</span>
+          <h4>You submit your application</h4>
+          <p>You fill out the form and hit submit. You will receive a confirmation email to let you know we got it.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <span class="tl-duration">Within one to two weeks</span>
+          <h4>We review your application</h4>
+          <p>We go through every application we receive. If we want to talk, we will email you directly to find a time that works.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <span class="tl-duration">Scheduled by email</span>
+          <h4>We have a conversation about your idea</h4>
+          <p>A short call with someone from our team. We talk about your idea, what drew you to it, and what you are hoping to build. It usually takes about thirty minutes.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <span class="tl-duration">Shortly after</span>
+          <h4>You hear back with a decision</h4>
+          <p>We email you with a clear yes or no. If yes, we share the details for your cohort. If no, we try to give you useful context on why.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-body">
+          <span class="tl-duration">Cohort start date</span>
+          <h4>Your program begins</h4>
+          <p>You join a cohort of up to twenty founders. The work starts. The goal from here is to leave the program with a company that is real, structured, and ready to grow.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section faq-section">
+  <div class="wrap">
+    <div class="label">Common Questions</div>
+    <h2 class="h2">Things people ask before applying.</h2>
+    <div class="faq-grid">
+      <div class="faq">
+        <h4>Do I need to have a complete idea before I apply?</h4>
+        <p>No. You can apply with a rough idea or even just a problem you find interesting. The Pre-Incubation program is designed exactly for this stage. You do not need to have figured anything out yet.</p>
+      </div>
+      <div class="faq">
+        <h4>What does the conversation actually involve?</h4>
+        <p>It is a short call, usually around thirty minutes. Someone from our team will ask you about your idea, why it matters to you, and what you want to get out of the program. There is no trick to it and nothing to prepare. Just talk about what you are thinking.</p>
+      </div>
+      <div class="faq">
+        <h4>Why only 20 companies per cohort?</h4>
+        <p>Because we think attention matters more than scale. We would rather do less with twenty founders and actually help them than run a large cohort where people get lost. Small cohorts also mean better peer relationships between founders.</p>
+      </div>
+      <div class="faq">
+        <h4>What if I am not selected this round?</h4>
+        <p>We will email you and try to give you honest feedback. Many people who are not selected in one round apply again and get in. Being turned down once does not close the door permanently.</p>
+      </div>
+      <div class="faq">
+        <h4>Is it really free?</h4>
+        <p>Yes. There is no application fee, no program fee, and no equity taken. Our goal is to help founders get started. We are not trying to take something from you before you have built anything.</p>
+      </div>
+      <div class="faq">
+        <h4>Can I apply if I have already started something?</h4>
+        <p>Yes. The Incubation program is a good fit if you have an early idea or have already done some initial work. The comparison table on the Programs page can help you figure out where you fit best.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-strip">
+  <div class="cta-inner">
+    <p class="cta-text">Ready to apply? <em>The form takes about ten minutes.</em></p>
+    <div class="cta-btns">
+      <a href="programs.html" class="btn-teal">Go to Programs <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-about">
+      <a href="index.html" class="nav-logo">
+    <img src="launch.png" alt="LaunchYourIdea Logo" />
+  </a>
+      <p>A student incubator that helps people turn ideas into companies. Free. Open to everyone. Always.</p>
+    </div>
+    <div class="footer-col"><h5>Pages</h5><ul><li><a href="about.html">About</a></li><li><a href="programs.html">Programs</a></li><li><a href="process.html">Process</a></li></ul></div>
+    <!-- <div class="footer-col"><h5>Contact</h5><ul><li><a href="mailto:hello@launchyouridea.org">hello@launchyouridea.org</a></li><li><a href="#">Become a Mentor</a></li><li><a href="#">Partner With Us</a></li></ul></div> -->
+  </div>
+  <div class="footer-bottom">
+    <p>2025 <a href="index.html">LaunchYourIdea.org</a></p>
+    <p>Ideas welcome. Always.</p>
+  </div>
+</footer>
+
+<script>
+
+  const io = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
+  document.querySelectorAll('.step-row').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

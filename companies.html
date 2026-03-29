@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Companies — LaunchYourIdea.org</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Glacial Indifference'; src: url('https://db.onlinewebfonts.com/t/0c0a4983d5ce98dc86ee1bc2dfee8823.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Glacial Indifference'; src: url('https://db.onlinewebfonts.com/t/4bc8fe8e87a18e059e5ab13abd31e68b.woff2') format('woff2'); font-weight: 700; }
+
+:root {
+  --teal: #00B8A0; --teal-mid: #00CDB0; --teal-light: #E6FAF7;
+  --ink: #0F0E0C; --ink-soft: #2A2824; --ink-mid: #5A5752; --ink-faint: #9A9895;
+  --cream: #FAFAF7; --white: #FFFFFF; --rule: #E8E6E1;
+  --max-w: 1100px; --r-sm: 8px; --r-md: 16px; --r-lg: 24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; line-height: 1.65; color: var(--ink); background: var(--cream); overflow-x: hidden; }
+h1, h2, h3, h4, h5, button { font-family: 'Glacial Indifference', sans-serif; }
+img, svg { display: block; }
+a { text-decoration: none; }
+ul { list-style: none; }
+
+/* NAV */
+nav { position: fixed; inset: 0 0 auto 0; z-index: 500; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; background: rgba(250,250,247,0.93); backdrop-filter: blur(18px); border-bottom: 1px solid var(--rule); }
+.nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'Glacial Indifference', sans-serif; font-weight: 700; font-size: 1rem; color: var(--ink); letter-spacing: 0.01em; }
+.nav-logo img {
+ height: 30px;
+  width: auto;
+  object-fit: contain;
+  transform: scale(1.3);  
+  transform-origin: left center;
+}
+.nav-links { display: flex; align-items: center; gap: 40px; }
+.nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--ink-mid); transition: color 0.2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.active { color: var(--teal); font-weight: 600; }
+.nav-cta { background: var(--teal) !important; color: var(--white) !important; padding: 10px 24px; border-radius: 100px; font-weight: 700 !important; font-family: 'Glacial Indifference', sans-serif; font-size: 0.82rem !important; letter-spacing: 0.03em; transition: background 0.2s, transform 0.2s !important; }
+.nav-cta:hover { background: var(--teal-mid) !important; transform: translateY(-1px); }
+
+/* SHARED */
+.section { padding: 120px 60px; }
+.wrap { max-width: var(--max-w); margin: 0 auto; }
+.label { display: inline-flex; align-items: center; gap: 10px; font-family: 'Glacial Indifference', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teal); margin-bottom: 18px; }
+.label::before { content: ''; width: 24px; height: 2px; background: var(--teal); flex-shrink: 0; }
+.h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 20px; }
+.body-lead { font-size: 1.02rem; color: var(--ink-mid); line-height: 1.75; }
+
+/* PAGE HERO */
+.page-hero {
+  padding: 152px 60px 96px;
+  background: var(--white);
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero-glow {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,184,160,0.07) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  pointer-events: none;
+}
+
+.page-hero-inner { max-width: var(--max-w); margin: 0 auto; }
+
+.page-hero h1 {
+  font-size: clamp(2.6rem, 5.5vw, 5.2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  margin-bottom: 28px;
+  max-width: 760px;
+  animation: rise 0.7s ease both;
+}
+
+.page-hero h1 span { color: var(--teal); }
+
+.hero-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: end;
+  animation: rise 0.7s 0.1s ease both;
+}
+
+.page-hero-body {
+  font-size: 1.06rem;
+  color: var(--ink-mid);
+  line-height: 1.78;
+  max-width: 440px;
+}
+
+.hero-note {
+  background: var(--teal-light);
+  border: 1px solid rgba(0,184,160,0.18);
+  border-radius: var(--r-md);
+  padding: 28px 32px;
+}
+
+.hero-note p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.68;
+}
+
+.hero-note strong {
+  font-family: 'Glacial Indifference', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--teal);
+  display: block;
+  letter-spacing: -0.03em;
+  margin-bottom: 4px;
+}
+
+/* COMPANIES GRID */
+.companies-section { background: var(--cream); }
+
+.companies-intro {
+  margin-bottom: 72px;
+  max-width: 600px;
+}
+
+.companies-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.company-card {
+  background: var(--white);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s, border-color 0.3s;
+}
+
+.company-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.company-card:nth-child(2) { transition-delay: 0.1s; }
+
+.company-card:hover {
+  border-color: rgba(0,184,160,0.25);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.08);
+}
+
+/* Logo area */
+.company-logo-area {
+  width: 100%;
+  height: 200px;
+  background: var(--cream);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.company-logo-area img {
+  max-width: 180px;
+  max-height: 100px;
+  object-fit: contain;
+}
+
+.logo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-placeholder-box {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--r-md);
+  border: 2px dashed var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-placeholder-box span {
+  font-family: 'Glacial Indifference', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.logo-placeholder p {
+  font-size: 0.7rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Company body */
+.company-body {
+  padding: 40px 40px 36px;
+}
+
+.company-tag {
+  display: inline-block;
+  font-family: 'Glacial Indifference', sans-serif;
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: var(--teal-light);
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 18px;
+}
+
+.company-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+
+.company-desc {
+  font-size: 0.95rem;
+  color: var(--ink-mid);
+  line-height: 1.75;
+  margin-bottom: 32px;
+}
+
+.company-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  gap: 16px;
+}
+
+.company-website {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Glacial Indifference', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--teal);
+  transition: gap 0.2s;
+}
+
+.company-website:hover { gap: 12px; }
+
+.company-cohort {
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* COMING SOON STRIP */
+.coming-soon {
+  background: var(--white);
+  border-top: 1px solid var(--rule);
+  padding: 80px 60px;
+}
+
+.coming-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.coming-inner h2 {
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.coming-inner h2 span { color: var(--teal); }
+
+.coming-inner p {
+  font-size: 0.95rem;
+  color: var(--ink-mid);
+  line-height: 1.75;
+  max-width: 400px;
+}
+
+.btn-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--teal);
+  color: var(--white);
+  padding: 15px 32px;
+  border-radius: 100px;
+  font-family: 'Glacial Indifference', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+  margin-top: 32px;
+}
+
+.btn-solid:hover {
+  background: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(15,14,12,0.14);
+}
+
+/* FOOTER */
+footer { background: var(--white); border-top: 1px solid var(--rule); padding: 72px 60px 48px; }
+.footer-grid { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: 1.8fr 1fr 1fr; gap: 60px; padding-bottom: 52px; border-bottom: 1px solid var(--rule); }
+.footer-about p { font-size: 0.875rem; color: var(--ink-mid); line-height: 1.75; max-width: 260px; margin-top: 14px; }
+.footer-col h5 { font-family: 'Glacial Indifference', sans-serif; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 20px; }
+.footer-col ul { display: flex; flex-direction: column; gap: 12px; }
+.footer-col a { font-size: 0.875rem; color: var(--ink-mid); transition: color 0.2s; }
+.footer-col a:hover { color: var(--teal); }
+.footer-bottom { max-width: var(--max-w); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding-top: 32px; }
+.footer-bottom p { font-size: 0.76rem; color: var(--ink-faint); }
+.footer-bottom a { color: var(--teal); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 960px) {
+  nav { padding: 0 24px; }
+  .nav-links li:not(:last-child) { display: none; }
+  .page-hero { padding: 110px 24px 72px; }
+  .hero-split { grid-template-columns: 1fr; gap: 32px; }
+  .section { padding: 80px 24px; }
+  .companies-grid { grid-template-columns: 1fr; }
+  .coming-soon { padding: 72px 24px; }
+  .coming-inner { grid-template-columns: 1fr; gap: 40px; }
+  footer { padding: 52px 24px 40px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="launch.png" alt="LaunchYourIdea Logo" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="programs.html">Programs</a></li>
+    <li><a href="process.html">Process</a></li>
+    <li><a href="companies.html" class="active">Our Companies</a></li>
+    <li><a href="programs.html" class="nav-cta">Apply Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="page-hero-glow"></div>
+  <div class="page-hero-inner">
+    <div class="label">Our Companies</div>
+    <h1>Students Who Decided <span>to Build.</span></h1>
+    <div class="hero-split">
+      <p class="page-hero-body">These are the companies that came out of our programs. Every one of them started with a student and an idea. Nothing more than that.</p>
+      <div class="hero-note">
+        <strong>2</strong>
+        <p>Companies in our first cohort. We are just getting started. Each one represents a founder who chose to build rather than wait.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPANIES -->
+<section class="section companies-section">
+  <div class="wrap">
+    <div class="companies-intro">
+      <div class="label">Cohort 01</div>
+      <h2 class="h2">The first companies.</h2>
+      <p class="body-lead">These two companies were built by founders who went through our programs. They are early, they are real, and they are growing.</p>
+    </div>
+
+    <div class="companies-grid">
+
+      <!-- The Agentic Store -->
+      <div class="company-card" id="card1">
+        <div class="company-logo-area">
+          <!-- Replace src with actual logo path when available -->
+          <!-- <img src="logos/agentic-store.png" alt="The Agentic Store logo"> -->
+          <div class="logo-placeholder">
+            <div class="logo-placeholder-box">
+              <span>Logo</span>
+            </div>
+            <p>Upload logo here</p>
+          </div>
+        </div>
+        <div class="company-body">
+          <span class="company-tag">AI</span>
+          <div class="company-name">The Agentic Store</div>
+          <p class="company-desc">A marketplace where people can find, compare, and use AI agents built for specific tasks. All AI agents in one place, organized so anyone can actually find what they need and put it to work.</p>
+          <div class="company-footer">
+            <a href="https://theagentstore.co" target="_blank" rel="noopener" class="company-website">
+              theagentstore.co
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="company-cohort">Cohort 01</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colaris -->
+      <div class="company-card" id="card2">
+        <div class="company-logo-area">
+          <!-- Replace src with actual logo path when available -->
+          <!-- <img src="logos/colaris.png" alt="Colaris logo"> -->
+          <div class="logo-placeholder">
+            <div class="logo-placeholder-box">
+              <span>Logo</span>
+            </div>
+            <p>Upload logo here</p>
+          </div>
+        </div>
+        <div class="company-body">
+          <span class="company-tag">Education</span>
+          <div class="company-name">Colaris</div>
+          <p class="company-desc">A marketplace connecting educators, students, and homeschooling parents. One place where teaching resources, curriculum materials, and educational tools meet the people who need them most.</p>
+          <div class="company-footer">
+            <a href="#" class="company-website">
+              Website coming soon
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="company-cohort">Cohort 01</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMING SOON -->
+<div class="coming-soon">
+  <div class="coming-inner">
+    <div>
+      <h2>More companies are <span>on the way.</span></h2>
+      <p>Every cohort we accept up to 20 companies. Applications are open now. If you have an idea and are ready to work on it, this is where you start.</p>
+      <a href="programs.html" class="btn-solid">
+        Apply Now
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div>
+      <!-- Future company slots visual -->
+      <!-- <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <div style="height: 100px; background: var(--cream); border: 2px dashed var(--rule); border-radius: var(--r-md); display: flex; align-items: center; justify-content: center;">
+          <span style="font-family: 'Glacial Indifference', sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint);">Cohort 02</span>
+        </div>
+        <div style="height: 100px; background: var(--cream); border: 2px dashed var(--rule); border-radius: var(--r-md); display: flex; align-items: center; justify-content: center;">
+          <span style="font-family: 'Glacial Indifference', sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint);">Cohort 02</span>
+        </div>
+        <div style="height: 100px; background: var(--cream); border: 2px dashed var(--rule); border-radius: var(--r-md); display: flex; align-items: center; justify-content: center;">
+          <span style="font-family: 'Glacial Indifference', sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint);">Cohort 02</span>
+        </div>
+        <div style="height: 100px; background: var(--cream); border: 2px dashed var(--rule); border-radius: var(--r-md); display: flex; align-items: center; justify-content: center;">
+          <span style="font-family: 'Glacial Indifference', sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint);">Cohort 02</span>
+        </div>
+      </div> -->
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-about">
+     <a href="index.html" class="nav-logo">
+    <img src="launch.png" alt="LaunchYourIdea Logo" />
+  </a>
+      <p>A student incubator that helps people turn ideas into companies. Free. Open to everyone. Always.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Pages</h5>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="companies.html">Our Companies</a></li>
+      </ul>
+    </div>
+    <!-- <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:hello@launchyouridea.org">hello@launchyouridea.org</a></li>
+        <li><a href="#">Become a Mentor</a></li>
+        <li><a href="#">Partner With Us</a></li>
+      </ul>
+    </div> -->
+  </div>
+  <div class="footer-bottom">
+    <p>2025 <a href="index.html">LaunchYourIdea.org</a></p>
+    <p>Ideas welcome. Always.</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.company-card').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LaunchYourIdea.org</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Glacial Indifference'; src: url('https://db.onlinewebfonts.com/t/0c0a4983d5ce98dc86ee1bc2dfee8823.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Glacial Indifference'; src: url('https://db.onlinewebfonts.com/t/4bc8fe8e87a18e059e5ab13abd31e68b.woff2') format('woff2'); font-weight: 700; }
+
+:root {
+  --teal:        #00B8A0;
+  --teal-mid:    #00CDB0;
+  --teal-light:  #E6FAF7;
+  --yellow:      #FFB800;
+  --yellow-light:#FFF8E0;
+  --ink:         #0F0E0C;
+  --ink-soft:    #2A2824;
+  --ink-mid:     #5A5752;
+  --ink-faint:   #9A9895;
+  --cream:       #FAFAF7;
+  --white:       #FFFFFF;
+  --rule:        #E8E6E1;
+  --max-w:       1100px;
+  --r-sm:        8px;
+  --r-md:        16px;
+  --r-lg:        24px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; line-height: 1.65; color: var(--ink); background: var(--cream); overflow-x: hidden; }
+h1, h2, h3, h4, h5, button { font-family: 'Glacial Indifference', sans-serif; }
+img, svg { display: block; }
+a { text-decoration: none; }
+ul { list-style: none; }
+
+
+
+/* NAV */
+nav { position: fixed; inset: 0 0 auto 0; z-index: 500; height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; background: rgba(250,250,247,0.93); backdrop-filter: blur(18px); border-bottom: 1px solid var(--rule); }
+.nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'Glacial Indifference', sans-serif; font-weight: 700; font-size: 1rem; color: var(--ink); letter-spacing: 0.01em; }
+.nav-logo img {
+ height: 30px;
+  width: auto;
+  object-fit: contain;
+  transform: scale(1.3);  
+  transform-origin: left center;
+}
+.nav-links { display: flex; align-items: center; gap: 40px; }
+.nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--ink-mid); transition: color 0.2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.active { color: var(--teal); font-weight: 600; }
+.nav-cta { background: var(--teal) !important; color: var(--white) !important; padding: 10px 24px; border-radius: 100px; font-weight: 700 !important; font-family: 'Glacial Indifference', sans-serif; font-size: 0.82rem !important; letter-spacing: 0.03em; transition: background 0.2s, transform 0.2s !important; }
+.nav-cta:hover { background: var(--teal-mid) !important; transform: translateY(-1px); }
+
+/* HERO */
+.hero { min-height: 100vh; padding: 148px 60px 108px; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+.hero-glow-a { position: absolute; width: 640px; height: 640px; border-radius: 50%; background: radial-gradient(circle, rgba(0,184,160,0.07) 0%, transparent 70%); top: -120px; right: -160px; pointer-events: none; }
+.hero-glow-b { position: absolute; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(0,184,160,0.05) 0%, transparent 70%); bottom: 60px; left: 38%; pointer-events: none; }
+.hero-dots { position: absolute; top: 120px; right: 60px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; pointer-events: none; opacity: 0.3; }
+.hero-dots span { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-faint); display: block; }
+.hero-inner { max-width: var(--max-w); margin: 0 auto; width: 100%; }
+
+.hero-tag { display: inline-flex; align-items: center; gap: 9px; background: var(--teal-light); border: 1px solid rgba(0,184,160,0.18); padding: 7px 18px; border-radius: 100px; font-family: 'Glacial Indifference', sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: 40px; animation: rise 0.7s ease both; }
+.tag-dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+
+.hero-h1 { font-size: clamp(3.4rem, 7.4vw, 7.2rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.035em; margin-bottom: 48px; animation: rise 0.7s 0.1s ease both; }
+.hero-h1 .l1 { display: block; color: var(--ink); }
+.hero-h1 .l2 { display: block; color: var(--teal); }
+.hero-h1 .l3 { display: block; -webkit-text-stroke: 2px var(--ink); -webkit-text-fill-color: transparent; }
+
+.hero-split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: flex-end; animation: rise 0.7s 0.2s ease both; }
+.hero-body { font-size: 1.06rem; color: var(--ink-mid); line-height: 1.78; max-width: 420px; }
+.hero-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+
+.btn-solid { display: inline-flex; align-items: center; gap: 10px; background: var(--teal); color: var(--white); padding: 15px 32px; border-radius: 100px; font-family: 'Glacial Indifference', sans-serif; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.03em; border: none; cursor: pointer; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; white-space: nowrap; }
+.btn-solid:hover { background: var(--ink); transform: translateY(-2px); box-shadow: 0 12px 36px rgba(15,14,12,0.14); }
+.btn-ring { display: inline-flex; align-items: center; gap: 10px; background: transparent; color: var(--ink); padding: 14px 32px; border-radius: 100px; font-family: 'Glacial Indifference', sans-serif; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.03em; border: 2px solid var(--ink); cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.2s; white-space: nowrap; }
+.btn-ring:hover { background: var(--ink); color: var(--white); transform: translateY(-2px); }
+
+.hero-figures { display: flex; margin-top: 80px; padding-top: 44px; border-top: 1px solid var(--rule); animation: rise 0.7s 0.3s ease both; }
+.figure { flex: 1; padding-right: 40px; margin-right: 40px; border-right: 1px solid var(--rule); }
+.figure:last-child { padding-right: 0; margin-right: 0; border-right: none; }
+.figure-num { font-family: 'Glacial Indifference', sans-serif; font-size: 2.6rem; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--teal); margin-bottom: 6px; }
+.figure-label { font-size: 0.78rem; color: var(--ink-faint); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; }
+
+/* SECTION SHARED */
+.section { padding: 120px 60px; }
+.wrap { max-width: var(--max-w); margin: 0 auto; }
+.label { display: inline-flex; align-items: center; gap: 10px; font-family: 'Glacial Indifference', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teal); margin-bottom: 18px; }
+.label::before { content: ''; width: 24px; height: 2px; background: var(--teal); flex-shrink: 0; }
+.label.center { justify-content: center; }
+.label.center::before { display: none; }
+.h2 { font-size: clamp(2rem, 3.8vw, 3.2rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 20px; }
+.body-lead { font-size: 1.02rem; color: var(--ink-mid); line-height: 1.75; }
+
+/* PREVIEW CARDS */
+.preview-section { background: var(--white); }
+.preview-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; margin-bottom: 72px; }
+.preview-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.prev-card { background: var(--cream); border: 1.5px solid var(--rule); border-radius: var(--r-lg); padding: 36px 32px 40px; position: relative; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; display: flex; flex-direction: column; gap: 14px; }
+.prev-card:hover { transform: translateY(-5px); box-shadow: 0 22px 60px rgba(0,0,0,0.07); border-color: rgba(0,184,160,0.22); }
+.prev-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+.prev-card:hover::before { transform: scaleX(1); }
+
+.prev-icon { width: 46px; height: 46px; border-radius: var(--r-sm); background: var(--teal-light); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.prev-overline { font-family: 'Glacial Indifference', sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); }
+.prev-title { font-family: 'Glacial Indifference', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1.2; }
+.prev-body { font-size: 0.86rem; color: var(--ink-mid); line-height: 1.65; flex: 1; }
+.prev-link { display: inline-flex; align-items: center; gap: 8px; font-family: 'Glacial Indifference', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; color: var(--teal); transition: gap 0.2s; margin-top: 6px; }
+.prev-link:hover { gap: 12px; }
+
+/* PARTNERS */
+.partners-section { background: var(--cream); border-top: 1px solid var(--rule); }
+.partners-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 52px; }
+.partners-top .body-lead { text-align: right; max-width: 340px; }
+.partner-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.partner { background: var(--white); border: 1.5px solid var(--rule); border-radius: var(--r-md); padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden; transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+.partner::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+.partner:hover { border-color: rgba(0,184,160,0.28); transform: translateY(-4px); box-shadow: 0 18px 52px rgba(0,184,160,0.07); }
+.partner:hover::before { transform: scaleX(1); }
+.partner-icon { width: 46px; height: 46px; border-radius: var(--r-sm); background: var(--teal-light); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.partner-logo-box {
+  width: 100%;
+  height: 56px; /* slightly tighter = cleaner */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* looks more premium than center */
+  background: transparent; /* REMOVE gray box */
+  margin-bottom: 8px;
+}
+
+.partner-logo-box img {
+  max-height: 96px; /* consistent logo size */
+  width: auto;
+  object-fit: contain;
+}
+.partner-logo-box span { font-family: 'Glacial Indifference', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; color: var(--ink-faint); }
+.partner-sector { display: inline-block; font-family: 'Glacial Indifference', sans-serif; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); background: var(--teal-light); padding: 4px 10px; border-radius: 100px; width: fit-content; }
+.partner-name { font-family: 'Glacial Indifference', sans-serif; font-size: 1.08rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1.2; }
+
+/* MISSION */
+.mission { background: var(--ink); padding: 120px 60px; position: relative; overflow: hidden; }
+.mission::before { content: ''; position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(0,184,160,0.07) 0%, transparent 60%); left: -200px; top: -280px; pointer-events: none; }
+.mission::after { content: ''; position: absolute; width: 440px; height: 440px; border-radius: 50%; background: radial-gradient(circle, rgba(0,184,160,0.06) 0%, transparent 60%); right: -80px; bottom: -180px; pointer-events: none; }
+.mission-wrap { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 80px; align-items: center; position: relative; z-index: 1; }
+.mission-quote { font-family: 'Glacial Indifference', sans-serif; font-size: clamp(1.5rem, 3.2vw, 2.6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.25; color: var(--white); }
+.mission-quote em { font-style: normal; color: var(--teal); }
+.mission-btns { display: flex; flex-direction: column; gap: 12px; min-width: 210px; }
+.btn-teal { display: inline-flex; align-items: center; justify-content: center; gap: 9px; background: var(--teal); color: var(--ink); padding: 14px 28px; border-radius: 100px; font-family: 'Glacial Indifference', sans-serif; font-weight: 700; font-size: 0.83rem; letter-spacing: 0.03em; border: none; cursor: pointer; transition: background 0.2s, transform 0.2s; text-decoration: none; }
+.btn-teal:hover { background: var(--white); transform: translateY(-1px); }
+.btn-ghost-white { display: inline-flex; align-items: center; justify-content: center; gap: 9px; background: transparent; color: var(--white); padding: 13px 28px; border-radius: 100px; font-family: 'Glacial Indifference', sans-serif; font-weight: 700; font-size: 0.83rem; letter-spacing: 0.03em; border: 1.5px solid rgba(255,255,255,0.28); cursor: pointer; transition: border-color 0.2s, background 0.2s; text-decoration: none; }
+.btn-ghost-white:hover { border-color: var(--white); background: rgba(255,255,255,0.07); }
+
+/* FOOTER */
+footer { background: var(--white); border-top: 1px solid var(--rule); padding: 72px 60px 48px; }
+.footer-grid { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: 1.8fr 1fr 1fr; gap: 60px; padding-bottom: 52px; border-bottom: 1px solid var(--rule); }
+.footer-about p { font-size: 0.875rem; color: var(--ink-mid); line-height: 1.75; max-width: 260px; margin-top: 14px; }
+.footer-col h5 { font-family: 'Glacial Indifference', sans-serif; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 20px; }
+.footer-col ul { display: flex; flex-direction: column; gap: 12px; }
+.footer-col a { font-size: 0.875rem; color: var(--ink-mid); transition: color 0.2s; }
+.footer-col a:hover { color: var(--teal); }
+.footer-bottom { max-width: var(--max-w); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding-top: 32px; }
+.footer-bottom p { font-size: 0.76rem; color: var(--ink-faint); }
+.footer-bottom a { color: var(--teal); }
+
+/* MODALS */
+.overlay { position: fixed; inset: 0; background: rgba(15,14,12,0.72); backdrop-filter: blur(10px); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+.overlay.open { opacity: 1; pointer-events: all; }
+.modal { background: var(--white); border-radius: var(--r-lg); width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; padding: 52px 46px; position: relative; transform: translateY(14px) scale(0.98); transition: transform 0.25s; }
+.overlay.open .modal { transform: translateY(0) scale(1); }
+.modal-close { position: absolute; top: 20px; right: 22px; width: 34px; height: 34px; border-radius: 50%; background: var(--cream); border: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1rem; color: var(--ink-mid); transition: background 0.2s, color 0.2s; line-height: 1; font-family: sans-serif; }
+.modal-close:hover { background: var(--ink); color: var(--white); }
+.modal-badge { display: inline-block; font-family: 'Glacial Indifference', sans-serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 5px 13px; border-radius: 100px; margin-bottom: 18px; background: var(--teal-light); color: var(--teal); }
+.modal h2 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 6px; }
+.modal-sub { font-size: 0.9rem; color: var(--ink-mid); margin-bottom: 32px; line-height: 1.65; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-family: 'Glacial Indifference', sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mid); margin-bottom: 7px; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; background: var(--cream); border: 1.5px solid var(--rule); border-radius: var(--r-sm); padding: 12px 15px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem; color: var(--ink); outline: none; transition: border-color 0.2s, background 0.2s; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--teal); background: var(--white); }
+.form-group textarea { resize: vertical; min-height: 92px; }
+.form-group select option { background: var(--white); }
+.form-submit { width: 100%; background: var(--teal); color: var(--white); border: none; padding: 15px; border-radius: 100px; font-family: 'Glacial Indifference', sans-serif; font-weight: 700; font-size: 0.92rem; letter-spacing: 0.04em; cursor: pointer; transition: background 0.2s, transform 0.2s; margin-top: 10px; }
+.form-submit:hover { background: var(--ink); transform: translateY(-1px); }
+.success { text-align: center; padding: 36px 0 16px; display: none; }
+.success-icon { font-size: 2.8rem; margin-bottom: 14px; }
+.success h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
+.success p { font-size: 0.88rem; color: var(--ink-mid); line-height: 1.65; }
+
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(0,184,160,0.45); } 50% { box-shadow: 0 0 0 5px rgba(0,184,160,0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 960px) {
+  nav { padding: 0 24px; }
+  .nav-links li:not(:last-child) { display: none; }
+  .hero { padding: 100px 24px 80px; }
+  .hero-split { grid-template-columns: 1fr; gap: 28px; }
+  .hero-actions { align-items: flex-start; flex-direction: row; flex-wrap: wrap; }
+  .hero-figures { flex-wrap: wrap; gap: 0; }
+  .figure { min-width: 50%; border-right: none; padding: 0 0 24px 0; margin: 0 0 24px 0; border-bottom: 1px solid var(--rule); }
+  .figure:nth-child(3), .figure:last-child { border-bottom: none; }
+  .hero-dots { display: none; }
+  .section { padding: 80px 24px; }
+  .preview-intro { grid-template-columns: 1fr; gap: 24px; }
+  .preview-cards { grid-template-columns: 1fr; }
+  .partners-top { flex-direction: column; align-items: flex-start; }
+  .partners-top .body-lead { text-align: left; }
+  .partner-grid { grid-template-columns: 1fr; }
+  .mission { padding: 80px 24px; }
+  .mission-wrap { grid-template-columns: 1fr; gap: 36px; }
+  footer { padding: 52px 24px 40px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+  .modal { padding: 40px 24px; }
+}
+</style>
+</head>
+<body>
+
+
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <img src="launch.png" alt="LaunchYourIdea Logo" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="programs.html">Programs</a></li>
+    <li><a href="process.html">Process</a></li>
+    <li><a href="companies.html">Our Companies</a></li>
+    <li><a href="programs.html" class="nav-cta">Apply Now</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow-a"></div>
+  <div class="hero-glow-b"></div>
+  <div class="hero-dots" id="dots"></div>
+  <div class="hero-inner">
+    <div class="hero-tag"><span class="tag-dot"></span>Applications Open</div>
+    <h1 class="hero-h1">
+      <span class="l1">Your Idea</span>
+      <span class="l2">Is Enough</span>
+      <span class="l3">To Begin.</span>
+    </h1>
+    <div class="hero-split">
+      <p class="hero-body">We help students turn ideas into real companies. Most programs ask for a prototype or funding before they let you in. We start where ideas actually begin.</p>
+      <div class="hero-actions">
+        <a href="programs.html" class="btn-solid">Apply Free <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="programs.html" class="btn-ring">See Programs</a>
+      </div>
+    </div>
+    <div class="hero-figures">
+      <div class="figure"><div class="figure-num">0</div><div class="figure-label">Barriers to Entry</div></div>
+      <div class="figure"><div class="figure-num">2</div><div class="figure-label">Structured Programs</div></div>
+      <div class="figure"><div class="figure-num">20</div><div class="figure-label">Companies Per Cohort</div></div>
+      <div class="figure"><div class="figure-num">Free</div><div class="figure-label">Always</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section preview-section">
+  <div class="wrap">
+    <div class="preview-intro">
+      <div>
+        <div class="label">What We Do</div>
+        <h2 class="h2">From a student with an idea to a founder with a company.</h2>
+      </div>
+      <p class="body-lead">We built LaunchYourIdea around one belief. Anyone willing to work on their idea deserves a real shot at building something. Explore what we offer.</p>
+    </div>
+    <div class="preview-cards">
+      <a href="about.html" class="prev-card">
+        <div class="prev-overline">About Us</div>
+        <div class="prev-title">Why We Started This</div>
+        <p class="prev-body">The story behind LaunchYourIdea and why we believe the gap at the beginning is the most important one to close.</p>
+        <span class="prev-link">Read More <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+      <a href="programs.html" class="prev-card">
+        <div class="prev-overline">Programs</div>
+        <div class="prev-title">Two Paths Forward</div>
+        <p class="prev-body">Pre-Incubation for students figuring out their idea. Incubation for students ready to build a company. Both are free.</p>
+        <span class="prev-link">Explore Programs <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+      <a href="process.html" class="prev-card">
+        <div class="prev-overline">Process</div>
+        <div class="prev-title">How It Works</div>
+        <p class="prev-body">You apply, we review, we have a conversation about your idea, and then we let you know. Simple, personal, and honest.</p>
+        <span class="prev-link">See the Process <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section partners-section">
+  <div class="wrap">
+    <div class="partners-top">
+      <div>
+        <div class="label">Industry Partners</div>
+        <h2 class="h2" style="font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 0;">Backed by Real Industry</h2>
+      </div>
+      <p class="body-lead" style="text-align:right; max-width:340px;">Our partners bring field knowledge and real context to every student who goes through our programs.</p>
+    </div>
+    <div class="partner-grid">
+      <div class="partner"><div class="partner-logo-box"><img src="NGTechLogo.png" alt="NGT Logo" /></div><span class="partner-sector">IT Industry</span><div class="partner-name">Next Gen Technology</div></div>
+      <div class="partner"><div class="partner-logo-box"><img src="NWSC.png" alt="NWSC Logo" /></div><span class="partner-sector">HealthTech</span><div class="partner-name">Northwest Suburban College</div></div>
+      <div class="partner"><div class="partner-logo-box"><img src="mimber.png" alt="Mimber Logo" /></div><span class="partner-sector">EduTech</span><div class="partner-name">Mimber Academy</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="mission">
+  <div class="mission-wrap">
+    <blockquote class="mission-quote">We help students <em>create jobs</em> instead of only searching for them.</blockquote>
+    <div class="mission-btns">
+      <a href="programs.html" class="btn-teal">Apply to Pre-Incubation <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="programs.html" class="btn-ghost-white">Apply to Incubation <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-about">
+      <a href="index.html" class="nav-logo">
+    <img src="launch.png" alt="LaunchYourIdea Logo" />
+  </a>
+      <p>A student incubator that helps people turn ideas into companies. Free. Open to everyone. Always.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Pages</h5>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="companies.html">Our Companies</a></li>
+      </ul>
+    </div>
+    <!-- <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:hello@launchyouridea.org">hello@launchyouridea.org</a></li>
+        <li><a href="#">Become a Mentor</a></li>
+        <li><a href="#">Partner With Us</a></li>
+      </ul>
+    </div> -->
+  </div>
+  <div class="footer-bottom">
+    <p>2025 <a href="index.html">LaunchYourIdea.org</a></p>
+    <p>Ideas welcome. Always.</p>
+  </div>
+</footer>
+
+<script>
+  const cur = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => { cur.style.left = e.clientX+'px'; cur.style.top = e.clientY+'px'; });
+  document.querySelectorAll('a,button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cur.style.width='22px'; cur.style.height='22px'; cur.style.opacity='0.5'; });
+    el.addEventListener('mouseleave', () => { cur.style.width='10px'; cur.style.height='10px'; cur.style.opacity='1'; });
+  });
+  const g = document.getElementById('dots');
+  for(let i=0;i<64;i++){ const s=document.createElement('span'); g.appendChild(s); }
+</script>
+</body>
+</html>
